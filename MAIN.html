@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha</title>
+
+    <style>
+        /* Estilo geral da página */
+        body {
+            background-color: #EDE4FA;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+        }
+
+        /* Título */
+        h1 {
+            color: #7854A8;
+        }
+
+        /* Tabuleiro */
+        .tabuleiro {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        /* Casas do jogo */
+        .casa {
+            width: 100px;
+            height: 100px;
+            background-color: #FFFFFF;
+            border: 2px solid #C5A9E8;
+            border-radius: 12px;
+            font-size: 40px;
+            color: #7854A8;
+            cursor: pointer;
+        }
+
+        .casa:hover {
+            background-color: #F7F1FF;
+        }
+
+        /* Mensagem */
+        #mensagem {
+            color: #7854A8;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Botão de reiniciar */
+        button.reiniciar {
+            background-color: #A985D6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button.reiniciar:hover {
+            background-color: #8962B8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Jogo da Velha 💜</h1>
+
+    <p id="mensagem">Vez do jogador X</p>
+
+    <div class="tabuleiro">
+
+        <button class="casa" onclick="jogar(0)"></button>
+        <button class="casa" onclick="jogar(1)"></button>
+        <button class="casa" onclick="jogar(2)"></button>
+
+        <button class="casa" onclick="jogar(3)"></button>
+        <button class="casa" onclick="jogar(4)"></button>
+        <button class="casa" onclick="jogar(5)"></button>
+
+        <button class="casa" onclick="jogar(6)"></button>
+        <button class="casa" onclick="jogar(7)"></button>
+        <button class="casa" onclick="jogar(8)"></button>
+
+    </div>
+
+    <button class="reiniciar" onclick="reiniciar()">
+        Reiniciar jogo
+    </button>
+
+    <script>
+
+        // Variáveis do jogo
+        let jogador = "X";
+        let tabuleiro = ["", "", "", "", "", "", "", "", ""];
+        let terminou = false;
+
+        // Combinações que formam uma vitória
+        const vitorias = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+            [0, 4, 8],
+            [2, 4, 6]
+        ];
+
+        // Função para jogar
+        function jogar(posicao) {
+
+            if (tabuleiro[posicao] !== "" || terminou) {
+                return;
+            }
+
+            tabuleiro[posicao] = jogador;
+
+            document.querySelectorAll(".casa")[posicao].innerText = jogador;
+
+            verificarResultado();
+
+            if (!terminou) {
+
+                jogador = jogador === "X" ? "O" : "X";
+
+                document.getElementById("mensagem").innerText =
+                    "Vez do jogador " + jogador;
+
+            }
+        }
+
+        // Verificar se alguém venceu ou empatou
+        function verificarResultado() {
+
+            for (let combinacao of vitorias) {
+
+                let [a, b, c] = combinacao;
+
+                if (
+                    tabuleiro[a] !== "" &&
+                    tabuleiro[a] === tabuleiro[b] &&
+                    tabuleiro[b] === tabuleiro[c]
+                ) {
+
+                    document.getElementById("mensagem").innerText =
+                        "Jogador " + jogador + " venceu! 💜";
+
+                    terminou = true;
+                    return;
+                }
+            }
+
+            if (!tabuleiro.includes("")) {
+
+                document.getElementById("mensagem").innerText =
+                    "Empate! Ninguém venceu.";
+
+                terminou = true;
+            }
+        }
+
+        // Reiniciar o jogo
+        function reiniciar() {
+
+            jogador = "X";
+            tabuleiro = ["", "", "", "", "", "", "", "", ""];
+            terminou = false;
+
+            document.querySelectorAll(".casa").forEach(function(casa) {
+                casa.innerText = "";
+            });
+
+            document.getElementById("mensagem").innerText =
+                "Vez do jogador X";
+        }
+
+    </script>
+
+</body>
+</html>
